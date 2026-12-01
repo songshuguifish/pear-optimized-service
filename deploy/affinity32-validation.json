@@ -1,0 +1,63 @@
+{
+  "workload": "LIBERO, two TP4 engines on one 8-GPU node",
+  "source_sha256": {
+    "service.py": "474579a3fe2b97e5f231438a9d054d1137ce3328b045eb141e4725914f062a45",
+    "runtime.sha256": "1bdd88e4a58ad7ed2ce1d1411f23b835318780c1e25c69c6b83e3d716da23c56",
+    "models.lock.json": "9dad555bec6ad3c3b35898472883792a5ec20298d420da6329c15ac4726291c0",
+    "client/replica_sessions.py": "da7cfa26e56260705a9cf8a45d11f6bccb174ccd7e32a74a59ce6da74000d641",
+    "client/chat_completions.py": "8f8dce0d4572c39dc490e887768d37fbccda790284f56d4aa66bd5f40f18b2fd"
+  },
+  "per_replica_session_limit": 32,
+  "active_sessions_observed": [
+    32,
+    32
+  ],
+  "cold_engine_counters": [
+    {
+      "generated": 0.0,
+      "queries": 0.0,
+      "hits": 0.0,
+      "mm_queries": 0.0,
+      "mm_hits": 0.0,
+      "running": 0.0,
+      "waiting": 0.0,
+      "kv_usage": 0.0
+    },
+    {
+      "generated": 0.0,
+      "queries": 0.0,
+      "hits": 0.0,
+      "mm_queries": 0.0,
+      "mm_hits": 0.0,
+      "running": 0.0,
+      "waiting": 0.0,
+      "kv_usage": 0.0
+    }
+  ],
+  "generated_tokens_after_one_isolated_probe": [
+    1.0,
+    0.0
+  ],
+  "throughput_window": {
+    "start_utc": "2026-12-01T09:57:10Z",
+    "end_utc": "2026-12-01T10:02:10Z",
+    "source": "TI-ONE vLLM 10-second engine generation throughput samples",
+    "engine_samples": [
+      {
+        "samples": 30,
+        "first_time": "2026-12-01T09:57:11Z",
+        "last_time": "2026-12-01T10:02:01Z",
+        "average_output_tokens_s": 1645.9,
+        "max_waiting": 2
+      },
+      {
+        "samples": 30,
+        "first_time": "2026-12-01T09:57:12Z",
+        "last_time": "2026-12-01T10:02:01Z",
+        "average_output_tokens_s": 1639.6,
+        "max_waiting": 2
+      }
+    ],
+    "total_output_tokens_per_second": 3285.5
+  }
+}
