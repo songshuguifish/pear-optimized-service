@@ -1,0 +1,88 @@
+{
+  "verified_utc": "2026-12-01T06:49:29.041916+00:00",
+  "hardware": "8 x RTX PRO 5000 Blackwell 72 GB, 2 x TP4",
+  "nvidia_driver": "580.126.20",
+  "model_context_tokens": 262144,
+  "offline_huggingface": true,
+  "cold_runtime_extraction": true,
+  "packaged_aot_modules": 21,
+  "model_sha256_verified": true,
+  "runtime_checksums": [
+    "195558c7a763ddec923fe08d72fb9b47cee849cde432b0b97a4b98ff950f2a13  sm120-amd64.tar",
+    "ae0aa0646932be6988cfd7a737a6310c700df4c832280d436fd24c44f98f9eac  flashinfer-sm120.tar"
+  ],
+  "engine_dispatch": [
+    "FlashInferCutlassNvFp4LinearKernel",
+    "FlashInferFP8ScaledMMLinearKernel",
+    "Using FLASHINFER attention backend",
+    "Using FlashInfer GDN prefill kernel",
+    "['FLASHINFER_PCIE_IPC', 'PYNCCL']",
+    "Capturing model for DFlash2 speculator"
+  ],
+  "checks": {
+    "gateway": {
+      "tokenizer_roundtrip": true,
+      "reasoning_templates": [
+        "xhigh",
+        "medium",
+        "low"
+      ],
+      "raw_token_mask": true,
+      "streaming": [
+        {
+          "images": 4,
+          "answer": "Red, green, blue, yellow",
+          "prompt_tokens": 316
+        },
+        {
+          "images": 64,
+          "answer": "Yellow, red",
+          "prompt_tokens": 4258
+        }
+      ]
+    },
+    "tp4_0": {
+      "tokenizer_roundtrip": true,
+      "reasoning_templates": [
+        "xhigh",
+        "medium",
+        "low"
+      ],
+      "raw_token_mask": true,
+      "streaming": [
+        {
+          "images": 4,
+          "answer": "Red, green, blue, yellow",
+          "prompt_tokens": 316
+        },
+        {
+          "images": 128,
+          "answer": "Yellow, red",
+          "prompt_tokens": 8482
+        }
+      ]
+    },
+    "tp4_1": {
+      "tokenizer_roundtrip": true,
+      "reasoning_templates": [
+        "xhigh",
+        "medium",
+        "low"
+      ],
+      "raw_token_mask": true,
+      "streaming": [
+        {
+          "images": 4,
+          "answer": "Red, green, blue, yellow",
+          "prompt_tokens": 316
+        }
+      ]
+    },
+    "harbor_captured_request": {
+      "input_tokens": 531,
+      "images": 2,
+      "response_tokens": 8,
+      "image_uuid_only_replay_matches": true
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "NVFP4": {
+    "repo": "mit-han-lab/Qwen3.8-27B-PEAR-NVFP4",
+    "revision": "550e58fc944fce57739253a9a880b7615177acc5",
+    "files": {
+      "LICENSE": {
+        "size": 11544,
+        "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+      },
+      "chat_template.jinja": {
+        "size": 8952,
+        "sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041"
+      },
+      "config.json": {
+        "size": 87544,
+        "sha256": "b046055102e3086b587d5ad767c33c8ae8ebdb4d18d758a1f784d409fb132a06"
+      },
+      "generation_config.json": {
+        "size": 214,
+        "sha256": "9637f94792e17e82fd83297585089af02f5954039e9fcaf22ab96ad6f5a2b784"
+      },
+      "hf_quant_config.json": {
+        "size": 53685,
+        "sha256": "4efbc2b411b77b1c797096d0185643cbb7e09c68a4e395423610f1b95db611c4"
+      },
+      "model-00001-of-00003.safetensors": {
+        "size": 9965652544,
+        "sha256": "0562be72939af037040f5d4ca89433d0aa23514e7267de337a3a6cc962ecc35f"
+      },
+      "model-00002-of-00003.safetensors": {
+        "size": 9985757064,
+        "sha256": "4fe67eae4f00d8a94a58803b4aa3ed2a0dd10d01bffcded758afbfed9d5ad5d6"
+      },
+      "model-00003-of-00003.safetensors": {
+        "size": 1120887264,
+        "sha256": "66393ecc4a3439e487ef108bdc372caa065035608e72dab387dca9c3b3bbe01c"
+      },
+      "model.safetensors.index.json": {
+        "size": 213725,
+        "sha256": "2f81432782519f87909261de7244cf39ba22ace90e609931f27e4ea35411e066"
+      },
+      "processor_config.json": {
+        "size": 1191,
+        "sha256": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1"
+      },
+      "tokenizer.json": {
+        "size": 19989325,
+        "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+      },
+      "tokenizer_config.json": {
+        "size": 1165,
+        "sha256": "792fa3f0cb88b111e54ef3134c873531008c4df471d108da17903426e308aa7b"
+      }
+    }
+  },
+  "DFlash2": {
+    "repo": "mit-han-lab/Qwen3.8-27B-PEAR-DFlash2",
+    "revision": "25ecb81d5f895f0787e3d4c4cda836e064a2867f",
+    "files": {
+      "LICENSE": {
+        "size": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      "config.json": {
+        "size": 1239,
+        "sha256": "873e3556509b0da06e29654ba00d4944888d4b5e8a33afde25f7eb27d321e980"
+      },
+      "model.safetensors": {
+        "size": 3848817920,
+        "sha256": "9cd3c48ae578cc0dc90db6a7ad18177ce51dd50c747b81b4a5d55bec1ac2d557"
+      }
+    }
+  }
+}
