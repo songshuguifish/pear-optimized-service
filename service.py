@@ -55,7 +55,7 @@ def gpu_groups(selection):
         yield ",".join(g[0] for g in group), nodes.pop()
 
 
-def engine(runtime, group, port, engine_port, max_images):
+def engine(runtime, group, port, engine_port, max_images, prefix_cache_retention_interval=None):
     devices, numa = group
     target = ROOT / "models/NVFP4"
     draft = ROOT / "models/DFlash2"
@@ -73,6 +73,8 @@ def engine(runtime, group, port, engine_port, max_images):
         "--limit-mm-per-prompt", json.dumps({"image": max_images, "video": 0}),
         "--enable-scale-out", "--middleware", "pear_mask.PearTokenMask", "--disable-log-requests",
     ]
+    if prefix_cache_retention_interval is not None:
+        cmd.extend(["--prefix-cache-retention-interval", str(prefix_cache_retention_interval)])
     env = dict(os.environ, PYTHONPATH=str(ROOT), HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1",
                CUDA_VISIBLE_DEVICES=devices, OMP_NUM_THREADS="4", TOKENIZERS_PARALLELISM="false",
                CUDA_HOME=str(runtime / "cuda"), CUDNN_FRONTEND_CUDART_LIB_NAME="libcudart.so.13",
@@ -137,9 +139,13 @@ def main():
     parser.add_argument("--host", type=ipaddress.ip_address, default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--max-images", type=int, default=CONTEXT)
+    parser.add_argument("--prefix-cache-retention-interval", type=int,
+                        help="Token interval between retained hybrid-cache checkpoints (0 for semantic boundaries only)")
     parser.add_argument("--check", action="store_true", help="Check local model sizes and runtime archive presence")
     parser.add_argument("--verify-models", action="store_true", help="Verify all model files with SHA-256")
     args = parser.parse_args()
+    if args.prefix_cache_retention_interval is not None and args.prefix_cache_retention_interval < 0:
+        parser.error("--prefix-cache-retention-interval must be nonnegative")
     check_models(args.verify_models)
     if args.check or args.verify_models:
         for line in (ROOT / "runtime.sha256").read_text().splitlines():
@@ -153,7 +159,8 @@ def main():
     runtime = Path(sys.executable).resolve().parents[2]
     groups = list(gpu_groups(args.gpus))
     ports = [args.port + i + 1 for i in range(len(groups))]
-    commands = [engine(runtime, group, ports[i], args.port + 100 * (i+1), args.max_images)
+    commands = [engine(runtime, group, ports[i], args.port + 100 * (i+1), args.max_images,
+                       args.prefix_cache_retention_interval)
                 for i, group in enumerate(groups)]
     with tempfile.TemporaryDirectory(prefix="pear-gateway-") as temp:
         config = Path(temp) / "haproxy.cfg"

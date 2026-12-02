@@ -21,7 +21,7 @@ cp -a -- "${PEAR_ARTIFACT_DIR:?}/models" "$PEAR_ARTIFACT_DIR/runtime" .
 
 ```bash
 ./serve.sh --check
-./serve.sh --gpus 0,1,2,3,4,5,6,7 --port 8000
+./serve.sh --gpus 0,1,2,3,4,5,6,7 --port 8000 --prefix-cache-retention-interval 6656
 ```
 
 四卡可使用 `--gpus 0,1,2,3`。八卡启动两个独立 TP4 副本，客户端统一连接 `http://127.0.0.1:8000/v1`。对 VPC 内调用方提供服务时，用 `--host 0.0.0.0` 绑定节点网卡，并使用部署侧的访问控制。每个副本还需空闲的本机端口，八卡默认使用 8001、8002 和从 8100、8200 起的引擎通信端口。
@@ -62,18 +62,24 @@ python3 smoke.py --url http://127.0.0.1:8000 --images 64
 
 线上配置使用 1 个 Pod，分配 8 张 RTX PRO 5000 72 GB、64 vCPU 和 384 GiB 内存。把含有 `serve.sh`、`models/` 和 `runtime/` 的目录挂为 CFS 卷根目录。容器入口按固定的 `runtime.sha256` 指纹找到服务包，在本机 `/tmp/pear-optimized-runtime` 解包，然后启动统一网关。服务监听 8000 端口，HTTP 健康检查路径为 `/health`。评测通过启用鉴权的 VPC 入口访问。
 
-在仓库根目录运行下列命令可生成 TI-ONE 的 `CommandBase64` 字段值。它把入口代码内联到容器命令，因此启动时可以从挂载列表定位 CFS。生成这段配置只需 Python 标准库。
+上一次 2,000 局全量评测在前 164 局评分后，将两个 TP4 的混合缓存检查点间隔从 0 调为 6,656 token。当前部署复用该轮结束时的服务端，物理块为 1,664 token，GDN 缓存为 `align`，KV 为 `fp8_e4m3`。启动器使用 vLLM 默认调度。生产命令和启动文件指纹见 [TI-ONE 部署清单](deploy/affinity32-retention6656.json)。较早的 [双副本亲和验证](deploy/affinity32-validation.json) 记录了切换间隔前的启动器。
+
+在仓库根目录执行以下命令会校验部署文件，并输出 TI-ONE 的 `CommandBase64` 值。命令内联了按运行时指纹定位挂载卷的入口。
 
 ```bash
-python3 - <<'PY'
+python3 - <<'PYTHON'
 import base64
+import hashlib
+import json
 from pathlib import Path
-import shlex
 
-source = Path("deploy/tione_entry.py").read_text()
-command = shlex.join(["python3", "-c", source])
-print(base64.b64encode(command.encode()).decode())
-PY
+spec = json.loads(Path("deploy/affinity32-retention6656.json").read_text())
+for name, digest in spec["source_sha256"].items():
+    assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == digest, name
+command = spec["command"].encode()
+assert hashlib.sha256(command).hexdigest() == spec["command_sha256"]
+print(base64.b64encode(command).decode())
+PYTHON
 ```
 
 ## 双副本各 32 路多轮会话

@@ -1,0 +1,42 @@
+{
+  "command": "env PEAR_CACHE_EPOCH=pear-affinity32-20261201 python3 -c 'import hashlib, os\nfrom pathlib import Path\npaths=[Path('\"'\"'/data/model'\"'\"'),Path('\"'\"'/data/volume'\"'\"'),Path('\"'\"'/opt/pear'\"'\"')]\npaths.extend(Path(x.split()[4]) for x in Path('\"'\"'/proc/self/mountinfo'\"'\"').read_text().splitlines())\nbundle=next(x for x in paths if (x/'\"'\"'runtime.sha256'\"'\"').is_file() and hashlib.sha256((x/'\"'\"'runtime.sha256'\"'\"').read_bytes()).hexdigest()=='\"'\"'1bdd88e4a58ad7ed2ce1d1411f23b835318780c1e25c69c6b83e3d716da23c56'\"'\"')\nos.environ['\"'\"'PEAR_RUNTIME_CACHE'\"'\"']='\"'\"'/tmp/pear-optimized-runtime'\"'\"'\nos.execvp('\"'\"'bash'\"'\"',['\"'\"'bash'\"'\"',str(bundle/'\"'\"'serve.sh'\"'\"'),'\"'\"'--host'\"'\"','\"'\"'0.0.0.0'\"'\"','\"'\"'--port'\"'\"','\"'\"'8000'\"'\"','\"'\"'--prefix-cache-retention-interval'\"'\"','\"'\"'6656'\"'\"'])\n'",
+  "command_sha256": "ef6af47b7e0bf4d59dffdba909f37d5bfb826b8c8061eae0728a26e30d8fc648",
+  "source_sha256": {
+    "service.py": "0ff4c36cc7422b45766ae300ad437c1d98c5cd254599e1a46641c22009e4d26f",
+    "serve.sh": "20cf1eb3e47be35823534461474cd55e304f5186ae2cd18948e3d4e80615fbc2",
+    "pear_mask.py": "db13d644a96442cb7f847a28eadf4daf87bea825d3b9b6e8c56f881c22215482",
+    "models.lock.json": "9dad555bec6ad3c3b35898472883792a5ec20298d420da6329c15ac4726291c0",
+    "runtime.sha256": "1bdd88e4a58ad7ed2ce1d1411f23b835318780c1e25c69c6b83e3d716da23c56"
+  },
+  "replicas": 2,
+  "tensor_parallel_size": 4,
+  "cache_profile": {
+    "prefix_cache_retention_interval": "6656",
+    "block_size": "1664",
+    "enable_prefix_caching": "True",
+    "mamba_cache_mode": "align",
+    "cache_dtype": "fp8_e4m3"
+  },
+  "rollback_verification": {
+    "utc": "2026-12-02T13:14:46.810162+00:00",
+    "service_status": "Normal",
+    "completion_tokens": [
+      1,
+      1
+    ],
+    "generation_counters_after_each_request": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  }
+}
